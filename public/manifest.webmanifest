@@ -1,7 +1,8 @@
 {
   "name": "اتحاد ثقافة الشرق الأوسط — Orta Doğu Kültür Birliği",
   "short_name": "ODKB",
-  "start_url": ".",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#1A3263",
   "theme_color": "#1A3263",
