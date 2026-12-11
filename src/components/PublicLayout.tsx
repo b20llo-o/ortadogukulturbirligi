@@ -275,7 +275,6 @@ function Footer() {
   const { t, lang } = useLang()
   const { data: s } = useSettings()
   const g = s?.general
-  const base = import.meta.env.BASE_URL
   return (
     <footer className="relative overflow-hidden bg-navy-900 text-white">
       <div className="h-1 bg-gradient-to-r from-gold-600 via-gold-300 to-gold-600" />
@@ -285,10 +284,7 @@ function Footer() {
         <div className="grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.35fr_.8fr_1fr_1.35fr] lg:gap-10">
           {/* Brand */}
           <div>
-            <div className="flex items-center gap-5">
-              <img src={`${base}brand/badge.webp`} alt="" className="size-24 shrink-0 animate-[spin_16s_linear_infinite] drop-shadow-[0_10px_25px_rgba(0,0,0,.35)]" />
-              <Logo white className="h-16 w-auto" />
-            </div>
+            <Logo white className="h-20 w-auto" />
             <p className="mt-6 max-w-sm leading-relaxed text-navy-200">{loc(g?.tagline, lang)}</p>
             <SocialLinks socials={g?.socials} className="mt-6" />
           </div>
