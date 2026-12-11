@@ -1,7 +1,7 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, useScroll, useTransform } from 'framer-motion'
-import { BookOpen, CalendarDays, ChevronDown, Feather, MapPin, Music, Palette, Sparkles, Users } from 'lucide-react'
+import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion'
+import { CalendarDays, ChevronDown, HandHeart, Handshake, Landmark, Lightbulb, MapPin, Sparkles, Users } from 'lucide-react'
 import { useLang } from '../lib/i18n'
 import { usePartners, usePosts, useSettings } from '../lib/api'
 import { asset, cn, fmtDate, fmtTime, loc } from '../lib/utils'
@@ -9,6 +9,9 @@ import { AnimatedMark, MapStripes } from '../components/brand'
 import { CountUp, Countdown, DynIcon, PageTransition, Reveal, SectionHeading, Skeleton, routeOf } from '../components/ui'
 import { Arrow, PostCard } from '../components/content'
 import type { Post } from '../lib/types'
+import { LandmarkBg, LandmarkCaption, LandmarkSlideshow, SlideDots } from '../components/landmarks'
+
+const HERO_KEYS = ['harran', 'petra', 'aqsa', 'hagiasophia', 'giza', 'umayyad', 'isfahan', 'samarra', 'baalbek', 'balikligol', 'gobeklitepe']
 
 function SplitWords({ text, className, delay = 0 }: { text: string; className?: string; delay?: number }) {
   return (
@@ -30,10 +33,10 @@ function SplitWords({ text, className, delay = 0 }: { text: string; className?: 
 }
 
 const ORBIT = [
-  { icon: Feather, key: 'home.orbit.literature' },
-  { icon: Music, key: 'home.orbit.music' },
-  { icon: Palette, key: 'home.orbit.art' },
-  { icon: BookOpen, key: 'home.orbit.heritage' },
+  { icon: Landmark, key: 'home.orbit.literature' },
+  { icon: HandHeart, key: 'home.orbit.music' },
+  { icon: Lightbulb, key: 'home.orbit.art' },
+  { icon: Handshake, key: 'home.orbit.heritage' },
 ]
 
 function Hero() {
@@ -45,16 +48,14 @@ function Hero() {
   const yText = useTransform(scrollYProgress, [0, 1], [0, -80])
   const fade = useTransform(scrollYProgress, [0, 0.8], [1, 0])
   const h = s!.hero
+  const [slide, setSlide] = useState({ k: HERO_KEYS[0], i: 0 })
 
   return (
     <section ref={ref} className="relative -mt-px overflow-hidden bg-navy-800 text-white">
-      <div className="absolute inset-0 bg-stripes opacity-70" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(255,197,112,.18),transparent_55%)] rtl:bg-[radial-gradient(ellipse_at_top_right,rgba(255,197,112,.18),transparent_55%)]" />
-      <motion.div style={{ y: yMap }} className="absolute -end-40 top-10 w-[820px] max-w-none opacity-[0.16] lg:-end-20">
+      <LandmarkSlideshow keys={HERO_KEYS} onChange={(k, i) => setSlide({ k, i })} />
+      <div className="absolute inset-0 bg-stripes opacity-25" />
+      <motion.div style={{ y: yMap }} className="absolute -end-40 top-10 w-[820px] max-w-none opacity-[0.10] lg:-end-20">
         <MapStripes color="gold" className="w-full" delay={0.3} />
-      </motion.div>
-      <motion.div style={{ y: yMap }} className="absolute -bottom-40 -start-40 w-[600px] max-w-none opacity-[0.06]">
-        <MapStripes color="white" className="w-full" delay={0.6} />
       </motion.div>
 
       <div className="container-x relative grid min-h-[calc(100svh-5rem)] items-center gap-12 py-16 lg:grid-cols-[1.15fr_.85fr] lg:py-10">
@@ -127,6 +128,14 @@ function Hero() {
         </div>
       </div>
 
+      <div className="container-x pointer-events-none absolute inset-x-0 bottom-20 hidden items-center justify-between md:flex">
+        <AnimatePresence mode="wait">
+          <motion.div key={slide.k} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.5 }}>
+            <LandmarkCaption k={slide.k} />
+          </motion.div>
+        </AnimatePresence>
+        <SlideDots count={HERO_KEYS.length} active={slide.i} />
+      </div>
       <motion.a
         href="#discover"
         className="absolute bottom-16 start-1/2 hidden -translate-x-1/2 flex-col items-center gap-1 text-xs font-bold text-navy-200 md:flex rtl:translate-x-1/2"
@@ -194,7 +203,7 @@ function AboutTeaser() {
         <div className="relative">
           <div className="absolute inset-0 -z-10 rounded-[3rem] bg-dots" />
           <div className="grid grid-cols-2 gap-4 sm:gap-5">
-            {a.values.slice(0, 4).map((v, i) => (
+            {(a.goals?.length ? a.goals : a.values).slice(0, 4).map((v, i) => (
               <motion.div
                 key={i}
                 initial={{ opacity: 0, y: 50, rotate: i % 2 ? 3 : -3 }}
@@ -209,7 +218,7 @@ function AboutTeaser() {
                   <DynIcon name={v.icon} className="size-7" />
                 </div>
                 <h3 className={cn('text-xl font-black', i === 0 ? 'text-white' : 'text-navy-800')}>{loc(v.title, lang)}</h3>
-                <p className={cn('mt-2 text-sm leading-relaxed', i === 0 ? 'text-navy-100' : i === 3 ? 'text-navy-800/80' : 'text-navy-500')}>{loc(v.text, lang)}</p>
+                {loc(v.text, lang) && <p className={cn('mt-2 line-clamp-4 text-sm leading-relaxed', i === 0 ? 'text-navy-100' : i === 3 ? 'text-navy-800/80' : 'text-navy-500')}>{loc(v.text, lang)}</p>}
               </motion.div>
             ))}
           </div>
@@ -223,9 +232,10 @@ function Stats() {
   const { lang } = useLang()
   const { data: s } = useSettings()
   return (
-    <section className="relative overflow-hidden bg-navy-800 py-16 text-white md:py-20">
-      <div className="absolute inset-0 bg-stripes opacity-50" />
-      <img src={asset('brand/map-white.webp')} alt="" className="pointer-events-none absolute -top-20 start-1/3 w-[700px] max-w-none opacity-[0.05]" />
+    <section className="relative overflow-hidden bg-navy-800 py-20 text-white md:py-28">
+      <LandmarkBg k="giza" overlay="deep" parallax />
+      <div className="absolute inset-0 bg-stripes opacity-30" />
+      <LandmarkCaption k="giza" className="absolute bottom-4 end-4 hidden md:inline-flex" />
       <div className="container-x relative grid grid-cols-2 gap-8 lg:grid-cols-4">
         {s!.stats.map((st, i) => (
           <Reveal key={i} delay={i * 0.1} className="text-center">
@@ -383,7 +393,7 @@ function JoinCta() {
         initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.8 }}
         className="relative overflow-hidden rounded-[2.5rem] bg-gold-400 px-8 py-14 md:px-16 md:py-20"
       >
-        <img src={asset('brand/map-navy.webp')} alt="" className="pointer-events-none absolute -end-20 -top-10 w-[560px] max-w-none opacity-15" />
+        <LandmarkBg k="isfahan" overlay="gold" parallax />
         <motion.div className="absolute -bottom-20 -start-20 size-72 rounded-full border-[30px] border-navy-800/10" animate={{ rotate: 360 }} transition={{ duration: 30, repeat: Infinity, ease: 'linear' }} />
         <div className="relative grid items-center gap-10 md:grid-cols-[1fr_auto]">
           <div>
@@ -391,7 +401,7 @@ function JoinCta() {
             <p className="mt-4 max-w-xl text-lg font-semibold text-navy-800/80">{t('home.ctaText')}</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Link to="/events" className="btn-navy px-8 py-4 text-base"><Users className="size-5" />{t('home.ctaPrimary')}</Link>
+            <Link to="/f/membership" className="btn-navy px-8 py-4 text-base"><Users className="size-5" />{t('home.ctaPrimary')}</Link>
             <Link to="/contact" className="btn border-2 border-navy-800 px-8 py-4 text-base text-navy-800 hover:bg-navy-800 hover:text-white">{t('home.ctaSecondary')}</Link>
           </div>
         </div>

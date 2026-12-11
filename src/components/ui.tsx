@@ -3,6 +3,7 @@ import { AnimatePresence, animate, motion, useInView, type Variants } from 'fram
 import {
   BookOpen, Bus, Calendar, FilePlus, FileText, Globe, GraduationCap, HandHeart, Handshake, Heart, IdCard, Landmark,
   Loader2, MessageSquareHeart, Music, Palette, Sparkles, Star, Ticket, Trophy, Users, X, type LucideIcon,
+  BadgeCheck, Briefcase, Building2, Clock, Ear, Gem, Lightbulb, Link2, Megaphone, Moon, Repeat, Scale, ShieldCheck, Smile, Target, TrendingUp,
 } from 'lucide-react'
 import { cn } from '../lib/utils'
 import type { PostType } from '../lib/types'
@@ -13,6 +14,9 @@ export const ICONS: Record<string, LucideIcon> = {
   heart: Heart, star: Star, music: Music, book: BookOpen, sparkles: Sparkles, ticket: Ticket, 'hand-heart': HandHeart,
   'id-card': IdCard, 'graduation-cap': GraduationCap, trophy: Trophy, bus: Bus, 'message-square-heart': MessageSquareHeart,
   'file-plus': FilePlus, 'file-text': FileText,
+  link: Link2, megaphone: Megaphone, smile: Smile, lightbulb: Lightbulb, 'shield-check': ShieldCheck, gem: Gem, target: Target,
+  clock: Clock, repeat: Repeat, scale: Scale, ear: Ear, 'badge-check': BadgeCheck, briefcase: Briefcase, 'trending-up': TrendingUp,
+  moon: Moon, building: Building2,
 }
 export function DynIcon({ name, className }: { name?: string; className?: string }) {
   const I = (name && ICONS[name]) || Sparkles

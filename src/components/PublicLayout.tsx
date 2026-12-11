@@ -2,13 +2,15 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion'
 import {
-  ArrowUp, ChevronDown, Globe, Mail, MapPin, Megaphone, Menu, Phone, Send, X as XIcon,
+  ArrowUp, Camera, ChevronDown, Globe, Mail, MapPin, Megaphone, Menu, Phone, Send, X as XIcon,
 } from 'lucide-react'
 import { toast } from 'sonner'
 import { useLang } from '../lib/i18n'
 import { useSettings } from '../lib/api'
 import { supabase } from '../lib/supabase'
-import { cn, loc } from '../lib/utils'
+import { asset, cn, loc } from '../lib/utils'
+import { LANDMARKS, landmarkSrc } from '../lib/landmarks'
+import { Modal } from './ui'
 import type { Lang } from '../lib/types'
 import { Logo, MapStripes } from './brand'
 import { FacebookIcon, InstagramIcon, LinkedinIcon, YoutubeIcon } from './brandIcons'
@@ -150,7 +152,7 @@ function Navbar() {
           </ul>
           <div className="flex items-center gap-2">
             <LangSwitcher light={onDark} compact={false} />
-            <Link to="/events" className="btn-gold btn-sm hidden sm:inline-flex">{t('nav.join')}</Link>
+            <Link to="/f/membership" className="btn-gold btn-sm hidden sm:inline-flex">{t('nav.join')}</Link>
             <button onClick={() => setOpen(true)} className={cn('rounded-full p-2 lg:hidden', onDark ? 'text-white' : 'text-navy-800')} aria-label="menu">
               <Menu className="size-6" />
             </button>
@@ -243,6 +245,32 @@ function Newsletter() {
   )
 }
 
+/** Attribution for the landmark photographs (required by their CC licences). */
+function PhotoCredits() {
+  const { t, lang } = useLang()
+  const [open, setOpen] = useState(false)
+  return (
+    <>
+      <button onClick={() => setOpen(true)} className="flex items-center gap-1.5 hover:text-gold-300"><Camera className="size-4" />{t('footer.credits')}</button>
+      <Modal open={open} onClose={() => setOpen(false)} title={t('footer.creditsTitle')} wide>
+        <p className="mb-5 text-sm text-navy-500">{t('footer.creditsText')}</p>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {LANDMARKS.map((l) => (
+            <a key={l.key} href={l.source} target="_blank" rel="noreferrer" className="group flex gap-3 rounded-2xl border border-navy-50 p-2 transition hover:border-gold-300 hover:bg-cream">
+              <img src={asset(landmarkSrc(l.key))} alt="" loading="lazy" className="h-16 w-24 shrink-0 rounded-xl object-cover" />
+              <div className="min-w-0 text-sm">
+                <div className="font-black text-navy-800">{loc(l.name, lang)}</div>
+                <div className="text-navy-500">{loc(l.place, lang)}</div>
+                <div className="mt-0.5 truncate font-latin text-xs text-navy-400" dir="ltr">© {l.author} · {l.license}</div>
+              </div>
+            </a>
+          ))}
+        </div>
+      </Modal>
+    </>
+  )
+}
+
 function Footer() {
   const { t, lang } = useLang()
   const { data: s } = useSettings()
@@ -287,7 +315,7 @@ function Footer() {
         </div>
         <div className="flex flex-col items-center justify-between gap-3 border-t border-white/10 py-6 text-sm text-navy-300 sm:flex-row">
           <span>© {new Date().getFullYear()} {loc(g?.site_name, lang)} — {t('footer.rights')}</span>
-          <Link to="/admin" className="hover:text-gold-300">{t('footer.admin')}</Link>
+          <PhotoCredits />
         </div>
       </div>
     </footer>

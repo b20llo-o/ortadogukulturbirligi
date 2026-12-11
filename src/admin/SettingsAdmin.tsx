@@ -5,7 +5,7 @@ import { toast } from 'sonner'
 import { useLang } from '../lib/i18n'
 import { useSettings } from '../lib/api'
 import { supabase } from '../lib/supabase'
-import type { SiteSettings } from '../lib/types'
+import type { SiteSettings, ValueItem } from '../lib/types'
 import { ICONS, Spinner, Toggle } from '../components/ui'
 import { Field, I18nField, PageTitle, Panel, Tabs } from './kit'
 
@@ -15,10 +15,38 @@ const SOCIALS = ['instagram', 'x', 'facebook', 'youtube', 'linkedin', 'telegram'
 function IconSelect({ value, onChange }: { value?: string; onChange: (v: string) => void }) {
   return (
     <div className="flex flex-wrap gap-1">
-      {Object.entries(ICONS).slice(0, 12).map(([k, I]) => (
+      {Object.entries(ICONS).filter(([k]) => !k.startsWith("file")).map(([k, I]) => (
         <button key={k} type="button" onClick={() => onChange(k)} className={`grid size-9 place-items-center rounded-xl transition ${value === k ? 'bg-gold-400 text-navy-900' : 'bg-navy-50 text-navy-500 hover:bg-navy-100'}`}><I className="size-4" /></button>
       ))}
     </div>
+  )
+}
+
+/** Editable list of {icon, title, text} items (goals, values). */
+function ItemsPanel({ title, items, onChange }: { title: string; items: ValueItem[]; onChange: (items: ValueItem[]) => void }) {
+  const { t } = useLang()
+  const set = (i: number, patch: Partial<ValueItem>) => onChange(items.map((x, j) => (j === i ? { ...x, ...patch } : x)))
+  return (
+    <Panel title={title} actions={<button onClick={() => onChange([...items, { title: {}, text: {}, icon: 'star' }])} className="btn-navy btn-sm"><Plus className="size-4" />{t('admin.add')}</button>}>
+      <div className="space-y-4">
+        {items.map((v, i) => (
+          <div key={i} className="rounded-2xl bg-navy-50/50 p-4">
+            <div className="mb-3 flex items-start justify-between gap-3">
+              <IconSelect value={v.icon} onChange={(icon) => set(i, { icon })} />
+              <div className="flex shrink-0 gap-1">
+                <button onClick={() => onChange(move(items, i, -1))} className="rounded-lg p-1.5 text-navy-400 hover:bg-white"><ArrowUp className="size-4" /></button>
+                <button onClick={() => onChange(move(items, i, 1))} className="rounded-lg p-1.5 text-navy-400 hover:bg-white"><ArrowDown className="size-4" /></button>
+                <button onClick={() => onChange(items.filter((_, j) => j !== i))} className="rounded-lg p-1.5 text-navy-400 hover:bg-rose-50 hover:text-rose-600"><Trash2 className="size-4" /></button>
+              </div>
+            </div>
+            <div className="grid gap-4 lg:grid-cols-2">
+              <I18nField label={t('admin.f.title')} value={v.title} onChange={(x) => set(i, { title: x })} />
+              <I18nField label={t('admin.s.text')} value={v.text} onChange={(x) => set(i, { text: x })} />
+            </div>
+          </div>
+        ))}
+      </div>
+    </Panel>
   )
 }
 
@@ -123,26 +151,8 @@ export default function SettingsAdmin() {
               <I18nField label={t('admin.s.story')} rich value={s.about.story} onChange={(v) => up('about', { ...s.about, story: v })} />
             </div>
           </Panel>
-          <Panel title={t('about.valuesTitle')} actions={<button onClick={() => up('about', { ...s.about, values: [...s.about.values, { title: {}, text: {}, icon: 'star' }] })} className="btn-navy btn-sm"><Plus className="size-4" />{t('admin.add')}</button>}>
-            <div className="space-y-4">
-              {s.about.values.map((v, i) => (
-                <div key={i} className="rounded-2xl bg-navy-50/50 p-4">
-                  <div className="mb-3 flex items-center justify-between">
-                    <IconSelect value={v.icon} onChange={(icon) => up('about', { ...s.about, values: s.about.values.map((x, j) => (j === i ? { ...x, icon } : x)) })} />
-                    <div className="flex gap-1">
-                      <button onClick={() => up('about', { ...s.about, values: move(s.about.values, i, -1) })} className="rounded-lg p-1.5 text-navy-400 hover:bg-white"><ArrowUp className="size-4" /></button>
-                      <button onClick={() => up('about', { ...s.about, values: move(s.about.values, i, 1) })} className="rounded-lg p-1.5 text-navy-400 hover:bg-white"><ArrowDown className="size-4" /></button>
-                      <button onClick={() => up('about', { ...s.about, values: s.about.values.filter((_, j) => j !== i) })} className="rounded-lg p-1.5 text-navy-400 hover:bg-rose-50 hover:text-rose-600"><Trash2 className="size-4" /></button>
-                    </div>
-                  </div>
-                  <div className="grid gap-4 lg:grid-cols-2">
-                    <I18nField label={t('admin.f.title')} value={v.title} onChange={(x) => up('about', { ...s.about, values: s.about.values.map((y, j) => (j === i ? { ...y, title: x } : y)) })} />
-                    <I18nField label={t('admin.s.text')} value={v.text} onChange={(x) => up('about', { ...s.about, values: s.about.values.map((y, j) => (j === i ? { ...y, text: x } : y)) })} />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </Panel>
+          <ItemsPanel title={t('about.goalsTitle')} items={s.about.goals || []} onChange={(goals) => up('about', { ...s.about, goals })} />
+          <ItemsPanel title={t('about.valuesTitle')} items={s.about.values} onChange={(values) => up('about', { ...s.about, values })} />
         </div>
       )}
 

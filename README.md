@@ -9,7 +9,10 @@ The official website of the Union: a trilingual site (Arabic as the default, Tur
 - Home page with an animated brand emblem, parallax maps, counters, a countdown to the featured event, and news/events/activities sections.
 - News, events (upcoming / past) and activities pages with search, category filters and "load more".
 - Detail page for each item: cover, rich text, photo gallery, sharing, and a registration box showing remaining seats, open/close dates and state (open, not yet open, closed, full, waitlist).
-- About, contact (messages saved to the database) and newsletter signup.
+- About page built from the Union's bylaws: who we are, vision and mission, the 7 strategic goals, the 17 values, the organisational structure (board, general administration and its offices, monitoring & evaluation unit, ad-hoc committees) and the two membership types with their conditions and rights.
+- Backgrounds are photographs of Middle Eastern landmarks (Harran, Petra, the Dome of the Rock, Hagia Sophia, Giza, the Umayyad Mosque, Isfahan, Samarra, Baalbek, Balıklıgöl, Göbekli Tepe) with a slow cross-fading slideshow in the hero.
+- Contact (messages saved to the database) and newsletter signup.
+- The admin panel is not linked from the public site; open `/admin` directly.
 
 **Registration forms** (`/f/<slug>`)
 - 25+ field types: text, email, phone with country code, number, date/time, single and multiple choice, choice cards, dropdown, country picker, yes/no, star rating, linear scale, matrix grid, ranking, file upload, signature, consent, headings, paragraphs, page breaks and more.
@@ -25,6 +28,10 @@ The official website of the Union: a trilingual site (Arabic as the default, Tur
 - Drag-and-drop form builder with live preview (desktop/mobile), settings, and sharing (link, QR code, WhatsApp, embed code).
 - Responses: live updates, statuses (new/accepted/rejected/waitlist/attended/cancelled), stars and notes, check-in by reference number, answer summaries and charts, CSV export (Excel-compatible), and secure access to uploaded files.
 - Messages and newsletter subscribers, team members, partners, site settings (hero, about, stats, announcement bar, contact details and socials), activity log, and password change.
+
+## Photo credits
+
+The landmark photos in `public/landmarks/` come from Wikimedia Commons under Creative Commons licences (CC BY, CC BY-SA, CC0). They were resized and converted to WebP. The author, licence and source page of each photo are listed in `src/lib/landmarks.ts` and shown on the site under **Landmark photos** in the footer.
 
 ## Tech stack
 

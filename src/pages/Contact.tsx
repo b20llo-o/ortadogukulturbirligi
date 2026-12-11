@@ -41,7 +41,7 @@ export default function Contact() {
 
   return (
     <PageTransition>
-      <PageHeader title={t('contact.title')} subtitle={t('contact.subtitle')} crumbs={[{ label: t('nav.contact') }]} />
+      <PageHeader title={t('contact.title')} subtitle={t('contact.subtitle')} crumbs={[{ label: t('nav.contact') }]} landmark="balikligol" />
       <section className="container-x -mt-10 grid gap-8 pb-24 md:-mt-14 lg:grid-cols-[.8fr_1.2fr]">
         <div className="relative z-10 space-y-4">
           {cards.map((c, i) => (

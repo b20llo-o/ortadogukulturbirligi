@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowLeft, ArrowRight, CalendarDays, ChevronLeft, ChevronRight, Clock, Copy, Home, MapPin, Share2, X } from 'lucide-react'
 import { toast } from 'sonner'
 import { useLang } from '../lib/i18n'
+import { LandmarkBg, LandmarkCaption } from './landmarks'
 import type { Post } from '../lib/types'
 import { asset, cn, fmtDate, fmtTime, loc } from '../lib/utils'
 import { MapStripes } from './brand'
@@ -84,12 +85,24 @@ export function PostCard({ post, i = 0, variant = 'default' }: { post: Post; i?:
   )
 }
 
-export function PageHeader({ title, subtitle, crumbs, children }: { title: string; subtitle?: string; crumbs?: { to?: string; label: string }[]; children?: ReactNode }) {
+export function PageHeader({ title, subtitle, crumbs, children, landmark }: { title: string; subtitle?: string; crumbs?: { to?: string; label: string }[]; children?: ReactNode; landmark?: string }) {
   const { t } = useLang()
   return (
     <section className="relative overflow-hidden bg-navy-800 pb-20 pt-14 text-white md:pb-28 md:pt-20">
-      <div className="absolute inset-0 bg-stripes opacity-60" />
-      <MapStripes color="gold" className="absolute -end-24 top-1/2 w-[560px] max-w-none -translate-y-1/2 opacity-20" delay={0.2} />
+      {landmark ? (
+        <>
+          <motion.div className="absolute inset-0" initial={{ scale: 1.12 }} animate={{ scale: 1 }} transition={{ duration: 2.4, ease: [0.22, 1, 0.36, 1] }}>
+            <LandmarkBg k={landmark} overlay="side" />
+          </motion.div>
+          <div className="absolute inset-0 bg-stripes opacity-25" />
+          <LandmarkCaption k={landmark} className="absolute bottom-16 end-4 hidden md:inline-flex md:bottom-24 lg:end-8" />
+        </>
+      ) : (
+        <>
+          <div className="absolute inset-0 bg-stripes opacity-60" />
+          <MapStripes color="gold" className="absolute -end-24 top-1/2 w-[560px] max-w-none -translate-y-1/2 opacity-20" delay={0.2} />
+        </>
+      )}
       <motion.div className="absolute -start-28 -top-28 size-80 rounded-full border-[28px] border-gold-400/15" initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 1.4, ease: 'easeOut' }} />
       <div className="container-x relative">
         {crumbs && (

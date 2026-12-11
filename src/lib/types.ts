@@ -186,6 +186,8 @@ export interface SiteSettings {
     vision: L10n
     mission: L10n
     story: L10n
+    /** Strategic goals (from the bylaws). */
+    goals?: ValueItem[]
     values: ValueItem[]
   }
   stats: StatItem[]

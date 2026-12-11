@@ -10,6 +10,8 @@ import { EmptyState, PageTransition, Skeleton } from '../components/ui'
 
 const PAGE = 9
 
+const HEADER_LANDMARK: Record<PostType, string> = { news: 'hagiasophia', event: 'petra', activity: 'harran' }
+
 export default function PostsList({ type }: { type: PostType }) {
   const { t, lang } = useLang()
   const { data, isLoading } = usePosts({ type })
@@ -32,7 +34,7 @@ export default function PostsList({ type }: { type: PostType }) {
   const key = type === 'event' ? 'events' : type === 'news' ? 'news' : 'activities'
   return (
     <PageTransition>
-      <PageHeader title={t(`${key}.title`)} subtitle={t(`${key}.subtitle`)} crumbs={[{ label: t(`nav.${key}`) }]} />
+      <PageHeader title={t(`${key}.title`)} subtitle={t(`${key}.subtitle`)} crumbs={[{ label: t(`nav.${key}`) }]} landmark={HEADER_LANDMARK[type]} />
       <section className="container-x -mt-10 pb-24 md:-mt-14">
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="card relative z-10 mb-12 flex flex-col gap-3 p-3 md:flex-row md:items-center">
           <div className="relative flex-1">

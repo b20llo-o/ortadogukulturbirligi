@@ -5,6 +5,8 @@ import { CalendarClock, Lock, Users } from 'lucide-react'
 import { useLang } from '../lib/i18n'
 import { useFormBySlug, useFormStats, usePost } from '../lib/api'
 import { asset, cn, fmtDate, loc } from '../lib/utils'
+import { LandmarkBg } from '../components/landmarks'
+import { LANDMARKS } from '../lib/landmarks'
 import { MapStripes } from '../components/brand'
 import { Arrow } from '../components/content'
 import { EmptyState, PageTransition, Skeleton, routeOf } from '../components/ui'
@@ -45,10 +47,15 @@ export default function FormPage() {
             <img src={asset(form.cover_url)} alt="" className="absolute inset-0 size-full object-cover" />
             <div className="absolute inset-0 bg-navy-950/70" />
           </>
+        ) : theme === 'navy' ? (
+          <>
+            <LandmarkBg k={LANDMARKS[[...form.slug].reduce((h, c) => h + c.charCodeAt(0), 0) % LANDMARKS.length].key} overlay="deep" />
+            <div className="absolute inset-0 bg-stripes opacity-25" />
+          </>
         ) : (
           <>
             <div className="absolute inset-0 bg-stripes opacity-60" />
-            <MapStripes color={theme === 'navy' ? 'gold' : 'navy'} className="absolute -end-20 -top-10 w-[520px] max-w-none opacity-20" />
+            <MapStripes color="navy" className="absolute -end-20 -top-10 w-[520px] max-w-none opacity-20" />
           </>
         )}
         <div className={cn('container-x relative max-w-3xl text-center', theme === 'navy' || form.cover_url ? 'text-white' : 'text-navy-900')}>
