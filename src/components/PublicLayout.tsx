@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion'
 import {
-  ArrowUp, Camera, ChevronDown, Globe, Mail, MapPin, Megaphone, Menu, Phone, Send, X as XIcon,
+  ArrowUp, Camera, ChevronDown, Globe, Mail, MapPin, Megaphone, Menu, Phone, Send, UserPlus, X as XIcon,
 } from 'lucide-react'
 import { toast } from 'sonner'
 import { useLang } from '../lib/i18n'
@@ -275,42 +275,54 @@ function Footer() {
   const { t, lang } = useLang()
   const { data: s } = useSettings()
   const g = s?.general
+  const base = import.meta.env.BASE_URL
   return (
     <footer className="relative overflow-hidden bg-navy-900 text-white">
-      <div className="absolute inset-0 bg-stripes opacity-40" />
-      <img src={`${import.meta.env.BASE_URL}brand/map-gold.webp`} alt="" aria-hidden className="pointer-events-none absolute -bottom-24 -end-24 w-[640px] max-w-none opacity-[0.07]" />
+      <div className="h-1 bg-gradient-to-r from-gold-600 via-gold-300 to-gold-600" />
+      <div className="absolute inset-0 top-1 bg-stripes opacity-20" />
+      <div className="pointer-events-none absolute -top-40 start-1/2 size-[520px] -translate-x-1/2 rounded-full bg-gold-400/10 blur-3xl rtl:translate-x-1/2" />
       <div className="container-x relative">
-        <div className="flex flex-col items-start justify-between gap-8 border-b border-white/10 py-12 md:flex-row md:items-center">
+        <div className="grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.35fr_.8fr_1fr_1.35fr] lg:gap-10">
+          {/* Brand */}
           <div>
-            <h3 className="text-2xl font-black">{t('footer.newsTitle')}</h3>
-            <p className="mt-1 text-navy-200">{t('footer.newsText')}</p>
-          </div>
-          <Newsletter />
-        </div>
-        <div className="grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-4">
-          <div className="lg:col-span-1">
-            <Logo white className="w-32" />
-            <p className="mt-5 leading-relaxed text-navy-200">{loc(g?.tagline, lang)}</p>
+            <div className="flex items-center gap-5">
+              <img src={`${base}brand/badge.webp`} alt="" className="size-24 shrink-0 animate-[spin_16s_linear_infinite] drop-shadow-[0_10px_25px_rgba(0,0,0,.35)]" />
+              <Logo white className="h-16 w-auto" />
+            </div>
+            <p className="mt-6 max-w-sm leading-relaxed text-navy-200">{loc(g?.tagline, lang)}</p>
             <SocialLinks socials={g?.socials} className="mt-6" />
           </div>
+
+          {/* Links */}
           <div>
-            <h4 className="mb-5 text-lg font-black text-gold-400">{t('footer.explore')}</h4>
+            <h4 className="mb-5 flex items-center gap-2 text-base font-black text-gold-400"><span className="h-px w-6 bg-gold-400" />{t('footer.explore')}</h4>
             <ul className="space-y-3">
               {NAV.slice(1).map((n) => (
-                <li key={n.to}><Link to={n.to} className="text-navy-100 transition hover:text-gold-300 hover:ps-1">{t(n.key)}</Link></li>
+                <li key={n.to}><Link to={n.to} className="text-navy-100 transition hover:text-gold-300">{t(n.key)}</Link></li>
               ))}
             </ul>
           </div>
+
+          {/* Contact */}
           <div>
-            <h4 className="mb-5 text-lg font-black text-gold-400">{t('footer.contact')}</h4>
+            <h4 className="mb-5 flex items-center gap-2 text-base font-black text-gold-400"><span className="h-px w-6 bg-gold-400" />{t('footer.contact')}</h4>
             <ul className="space-y-4 text-navy-100">
-              {g?.address && <li className="flex gap-3"><MapPin className="size-5 shrink-0 text-gold-400" />{loc(g.address, lang)}</li>}
-              {g?.email && <li className="flex gap-3"><Mail className="size-5 shrink-0 text-gold-400" /><a href={`mailto:${g.email}`} className="font-latin hover:text-gold-300">{g.email}</a></li>}
-              {g?.phone && <li className="flex gap-3"><Phone className="size-5 shrink-0 text-gold-400" /><a href={`tel:${g.phone}`} dir="ltr" className="font-latin hover:text-gold-300">{g.phone}</a></li>}
+              {g?.address && <li className="flex gap-3"><MapPin className="mt-0.5 size-5 shrink-0 text-gold-400" />{loc(g.address, lang)}</li>}
+              {g?.email && <li className="flex gap-3"><Mail className="mt-0.5 size-5 shrink-0 text-gold-400" /><a href={`mailto:${g.email}`} className="font-latin hover:text-gold-300">{g.email}</a></li>}
+              {g?.phone && <li className="flex gap-3"><Phone className="mt-0.5 size-5 shrink-0 text-gold-400" /><a href={`tel:${g.phone}`} dir="ltr" className="font-latin hover:text-gold-300">{g.phone}</a></li>}
             </ul>
+            <Link to="/contact" className="btn-outline-white btn-sm mt-6">{t('nav.contact')}</Link>
           </div>
-          <div className="flex flex-col items-start">
-            <img src={`${import.meta.env.BASE_URL}brand/badge.webp`} alt="" className="w-36 animate-[spin_16s_linear_infinite] opacity-95" />
+
+          {/* Newsletter + membership */}
+          <div className="rounded-3xl bg-white/[0.06] p-6 ring-1 ring-white/10 backdrop-blur">
+            <h4 className="text-lg font-black">{t('footer.newsTitle')}</h4>
+            <p className="mt-1 mb-4 text-sm text-navy-200">{t('footer.newsText')}</p>
+            <Newsletter />
+            <div className="my-5 h-px bg-white/10" />
+            <Link to="/f/membership" className="btn-gold btn-sm w-full justify-center">
+              <UserPlus className="size-4" />{t('home.ctaPrimary')}
+            </Link>
           </div>
         </div>
         <div className="flex flex-col items-center justify-between gap-3 border-t border-white/10 py-6 text-sm text-navy-300 sm:flex-row">

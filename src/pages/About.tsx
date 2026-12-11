@@ -88,11 +88,12 @@ export default function About() {
         </section>
       )}
 
-      {/* Values */}
-      <section className="relative overflow-hidden py-20 text-white md:py-28">
+      {/* Values + membership share one photo */}
+      <div className="relative overflow-hidden text-white">
         <LandmarkBg k="umayyad" overlay="deep" parallax />
-        <div className="absolute inset-0 bg-stripes opacity-25" />
-        <LandmarkCaption k="umayyad" className="absolute bottom-4 end-4 hidden md:inline-flex" />
+        <div className="absolute inset-0 bg-stripes opacity-20" />
+        <LandmarkCaption k="umayyad" className="absolute bottom-4 end-4 z-10 hidden md:inline-flex" />
+      <section className="relative pt-20 pb-14 md:pt-28 md:pb-16">
         <div className="container-x relative">
           <div className="mx-auto mb-12 max-w-2xl text-center">
             <Reveal><span className="section-eyebrow text-gold-300">{t('about.valuesEyebrow')}</span></Reveal>
@@ -119,10 +120,10 @@ export default function About() {
         </div>
       </section>
 
+      <div className="container-x relative"><div className="mx-auto h-px max-w-3xl bg-gradient-to-r from-transparent via-gold-400/60 to-transparent" /></div>
+
       {/* Membership */}
-      <section className="relative overflow-hidden py-20 md:py-28">
-        <LandmarkBg k="harran" overlay="deep" parallax />
-        <LandmarkCaption k="harran" className="absolute bottom-4 end-4 hidden md:inline-flex" />
+      <section className="relative pt-14 pb-20 md:pt-16 md:pb-28">
         <div className="container-x relative">
           <div className="mx-auto mb-10 max-w-2xl text-center text-white">
             <Reveal><span className="section-eyebrow text-gold-300">{t('about.membershipEyebrow')}</span></Reveal>
@@ -137,6 +138,7 @@ export default function About() {
           </Reveal>
         </div>
       </section>
+      </div>
 
       {!!partners?.length && (
         <section className="bg-white py-16">

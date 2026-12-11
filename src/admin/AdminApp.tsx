@@ -65,8 +65,8 @@ function Login() {
       <div className="relative hidden overflow-hidden bg-navy-800 lg:flex lg:flex-col lg:items-center lg:justify-center">
         <LandmarkSlideshow overlay="panel" interval={7000} />
         <div className="absolute inset-0 bg-stripes opacity-30" />
-        <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="relative w-48"><AnimatedMark white /></motion.div>
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.6 }} className="relative mt-10 text-center text-white">
+        <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="relative w-40 drop-shadow-[0_14px_34px_rgba(5,14,34,.5)]"><AnimatedMark white delay={0.2} /></motion.div>
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1 }} className="relative mt-10 text-center text-white">
           <h2 className="text-3xl font-black">{t('brand.name')}</h2>
           <p className="mt-2 text-navy-200">{t('admin.login.side')}</p>
         </motion.div>
