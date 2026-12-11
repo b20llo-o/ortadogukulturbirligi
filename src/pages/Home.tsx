@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion'
-import { CalendarDays, ChevronDown, HandHeart, Handshake, Landmark, Lightbulb, MapPin, Sparkles, Users } from 'lucide-react'
+import { CalendarDays, ChevronDown, HandHeart, Handshake, Landmark, Lightbulb, MapPin, Users } from 'lucide-react'
 import { useLang } from '../lib/i18n'
 import { usePartners, usePosts, useSettings } from '../lib/api'
 import { asset, cn, fmtDate, fmtTime, loc } from '../lib/utils'
@@ -16,7 +16,7 @@ function SplitWords({ text, className, delay = 0 }: { text: string; className?: 
   return (
     <span className={className}>
       {text.split(' ').map((w, i) => (
-        <span key={i} className="inline-block overflow-hidden pb-2 align-bottom">
+        <span key={i} className="inline-block pb-2 align-bottom [clip-path:inset(-60%_-12%_0_-12%)]">
           <motion.span
             className="inline-block"
             initial={{ y: '110%', rotate: 4 }}
@@ -53,15 +53,9 @@ function Hero() {
       <LandmarkSlideshow keys={HERO_KEYS} onChange={(k, i) => setSlide({ k, i })} />
       <div className="absolute inset-0 bg-stripes opacity-10" />
 
-      <div className="container-x relative grid min-h-[calc(100svh-5rem)] items-center gap-12 pt-16 pb-36 lg:grid-cols-[1.2fr_.8fr] lg:gap-16 lg:pt-10">
+      <div className="container-x relative grid min-h-[calc(100svh-5rem)] items-center gap-12 pt-16 pb-44 lg:grid-cols-[1.2fr_.8fr] lg:gap-16 lg:pt-10">
         <motion.div style={{ y: yText, opacity: fade }}>
-          <motion.span
-            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-bold text-gold-300 ring-1 ring-white/15 backdrop-blur"
-          >
-            <Sparkles className="size-4" /> {loc(h.eyebrow, lang)}
-          </motion.span>
-          <h1 className="mt-7 text-5xl leading-[1.15] font-black sm:text-6xl xl:text-[4.25rem]">
+          <h1 className="text-5xl leading-[1.15] font-black sm:text-6xl xl:text-[4.25rem]">
             <SplitWords text={loc(h.title, lang)} delay={0.15} />
             <br />
             <SplitWords text={loc(h.highlight, lang)} className="text-gradient-gold" delay={0.45} />
@@ -131,7 +125,7 @@ function Hero() {
         </div>
       </div>
 
-      <div className="container-x pointer-events-none absolute inset-x-0 bottom-20 hidden items-center justify-between md:flex">
+      <div className="container-x pointer-events-none absolute inset-x-0 bottom-32 hidden items-center justify-between md:flex">
         <AnimatePresence mode="wait">
           <motion.div key={slide.k} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.5 }}>
             <LandmarkCaption k={slide.k} />
@@ -141,7 +135,7 @@ function Hero() {
       </div>
       <motion.a
         href="#discover"
-        className="absolute bottom-16 start-1/2 hidden -translate-x-1/2 flex-col items-center gap-1 text-xs font-bold text-navy-200 md:flex rtl:translate-x-1/2"
+        className="absolute bottom-28 start-1/2 hidden -translate-x-1/2 flex-col items-center gap-1 text-xs font-bold text-navy-200 md:flex rtl:translate-x-1/2"
         animate={{ y: [0, 8, 0] }}
         transition={{ duration: 2, repeat: Infinity }}
       >
