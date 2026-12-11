@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1A3263" />
+    <title>اتحاد ثقافة الشرق الأوسط | Orta Doğu Kültür Birliği</title>
+    <meta name="description" content="اتحاد ثقافة الشرق الأوسط — جسر ثقافي يجمع شعوب المنطقة عبر الفنون والمعرفة والحوار. Orta Doğu Kültür Birliği. Middle East Culture Union." />
+    <meta property="og:title" content="اتحاد ثقافة الشرق الأوسط | Orta Doğu Kültür Birliği" />
+    <meta property="og:description" content="جسر ثقافي يجمع شعوب المنطقة عبر الفنون والمعرفة والحوار." />
+    <meta property="og:image" content="brand/badge.png" />
+    <link rel="icon" type="image/png" href="brand/icon-32.png" />
+    <link rel="apple-touch-icon" href="brand/icon-180.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <script>
+      // GitHub Pages SPA fallback: restore the path that 404.html redirected from
+      (function () {
+        var q = window.location.search;
+        if (q.indexOf('?/') === 0) {
+          var decoded = q.slice(2).split('&').map(function (s) { return s.replace(/~and~/g, '&'); }).join('?');
+          window.history.replaceState(null, '', window.location.pathname.replace(/\/$/, '') + '/' + decoded + window.location.hash);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
