@@ -122,7 +122,7 @@ function Navbar() {
       >
         <nav className={cn('container-x flex items-center justify-between transition-all duration-500', scrolled ? 'h-16' : 'h-20')}>
           <Link to="/" className="flex items-center" aria-label="home">
-            <Logo white={onDark} className={cn('transition-all duration-500', scrolled ? 'w-[92px]' : 'w-[108px]')} />
+            <Logo white={onDark} className={cn('w-auto transition-all duration-500', scrolled ? 'h-10' : 'h-12')} />
           </Link>
           <ul className="hidden items-center gap-1 lg:flex">
             {NAV.map((n) => (

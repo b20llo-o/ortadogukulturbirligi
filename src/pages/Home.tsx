@@ -5,7 +5,6 @@ import { CalendarDays, ChevronDown, HandHeart, Handshake, Landmark, Lightbulb, M
 import { useLang } from '../lib/i18n'
 import { usePartners, usePosts, useSettings } from '../lib/api'
 import { asset, cn, fmtDate, fmtTime, loc } from '../lib/utils'
-import { AnimatedMark, MapStripes } from '../components/brand'
 import { CountUp, Countdown, DynIcon, PageTransition, Reveal, SectionHeading, Skeleton, routeOf } from '../components/ui'
 import { Arrow, PostCard } from '../components/content'
 import type { Post } from '../lib/types'
@@ -44,7 +43,6 @@ function Hero() {
   const { data: s } = useSettings()
   const ref = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
-  const yMap = useTransform(scrollYProgress, [0, 1], [0, 160])
   const yText = useTransform(scrollYProgress, [0, 1], [0, -80])
   const fade = useTransform(scrollYProgress, [0, 0.8], [1, 0])
   const h = s!.hero
@@ -53,12 +51,9 @@ function Hero() {
   return (
     <section ref={ref} className="relative -mt-px overflow-hidden bg-navy-800 text-white">
       <LandmarkSlideshow keys={HERO_KEYS} onChange={(k, i) => setSlide({ k, i })} />
-      <div className="absolute inset-0 bg-stripes opacity-25" />
-      <motion.div style={{ y: yMap }} className="absolute -end-40 top-10 w-[820px] max-w-none opacity-[0.10] lg:-end-20">
-        <MapStripes color="gold" className="w-full" delay={0.3} />
-      </motion.div>
+      <div className="absolute inset-0 bg-stripes opacity-10" />
 
-      <div className="container-x relative grid min-h-[calc(100svh-5rem)] items-center gap-12 py-16 lg:grid-cols-[1.15fr_.85fr] lg:py-10">
+      <div className="container-x relative grid min-h-[calc(100svh-5rem)] items-center gap-12 pt-16 pb-36 lg:grid-cols-[1.2fr_.8fr] lg:gap-16 lg:pt-10">
         <motion.div style={{ y: yText, opacity: fade }}>
           <motion.span
             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
@@ -66,7 +61,7 @@ function Hero() {
           >
             <Sparkles className="size-4" /> {loc(h.eyebrow, lang)}
           </motion.span>
-          <h1 className="mt-7 text-5xl leading-[1.15] font-black sm:text-6xl xl:text-7xl">
+          <h1 className="mt-7 text-5xl leading-[1.15] font-black sm:text-6xl xl:text-[4.25rem]">
             <SplitWords text={loc(h.title, lang)} delay={0.15} />
             <br />
             <SplitWords text={loc(h.highlight, lang)} className="text-gradient-gold" delay={0.45} />
@@ -94,17 +89,25 @@ function Hero() {
           </motion.div>
         </motion.div>
 
-        <div className="relative mx-auto aspect-square w-full max-w-[460px]">
-          <motion.div className="absolute inset-0 rounded-full border border-white/10" initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 1.4, ease: 'easeOut' }} />
-          <motion.div className="absolute inset-[12%] rounded-full border border-dashed border-gold-400/30 animate-spin-slow" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }} />
-          <motion.div className="absolute inset-[24%] rounded-full bg-gold-400/10 blur-2xl" animate={{ scale: [1, 1.15, 1] }} transition={{ duration: 6, repeat: Infinity }} />
-          <div className="absolute inset-[26%] animate-float">
-            <AnimatedMark white delay={0.3} />
+        <div className="relative mx-auto aspect-square w-full max-w-[270px] sm:max-w-[400px]">
+          <motion.div className="absolute inset-0 rounded-full border border-white/15 bg-navy-900/25 backdrop-blur-[2px]" initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 1.2, ease: 'easeOut' }} />
+          <motion.div className="absolute inset-[9%] rounded-full border border-dashed border-gold-400/35 animate-spin-slow" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }} />
+          <motion.div className="absolute inset-[28%] rounded-full bg-gold-400/15 blur-3xl" animate={{ scale: [1, 1.15, 1] }} transition={{ duration: 6, repeat: Infinity }} />
+          <div className="absolute inset-[23%_32%] animate-float">
+            <motion.img
+              src={asset('brand/mark-white.webp')}
+              alt=""
+              draggable={false}
+              className="size-full select-none object-contain drop-shadow-[0_12px_30px_rgba(5,14,34,.45)]"
+              initial={{ opacity: 0, scale: 0.8, clipPath: 'inset(0 0 100% 0)' }}
+              animate={{ opacity: 1, scale: 1, clipPath: 'inset(0 0 0% 0)' }}
+              transition={{ duration: 1.2, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            />
           </div>
           {ORBIT.map((o, i) => {
             const angle = (i / ORBIT.length) * Math.PI * 2 - Math.PI / 4
-            const x = 50 + Math.cos(angle) * 46
-            const y = 50 + Math.sin(angle) * 46
+            const x = 50 + Math.cos(angle) * 50
+            const y = 50 + Math.sin(angle) * 50
             return (
               <motion.div
                 key={o.key}
@@ -112,12 +115,12 @@ function Hero() {
                 style={{ left: `${x}%`, top: `${y}%` }}
                 initial={{ opacity: 0, scale: 0 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 1.6 + i * 0.15, type: 'spring', stiffness: 200, damping: 14 }}
+                transition={{ delay: 1.4 + i * 0.15, type: 'spring', stiffness: 200, damping: 14 }}
               >
                 <motion.div
-                  animate={{ y: [0, i % 2 ? 10 : -10, 0] }}
+                  animate={{ y: [0, i % 2 ? 8 : -8, 0] }}
                   transition={{ duration: 4 + i, repeat: Infinity, ease: 'easeInOut' }}
-                  className="-translate-x-1/2 -translate-y-1/2 flex items-center gap-2 rounded-2xl bg-white px-3 py-2 text-sm font-black text-navy-800 shadow-xl shadow-navy-950/30"
+                  className="-translate-x-1/2 -translate-y-1/2 flex items-center gap-2 rounded-2xl bg-white px-3 py-2 text-sm font-black whitespace-nowrap text-navy-800 shadow-xl shadow-navy-950/30"
                 >
                   <span className="grid size-7 place-items-center rounded-xl bg-gold-400 text-navy-900"><o.icon className="size-4" /></span>
                   {t(o.key)}
@@ -155,17 +158,24 @@ function Hero() {
 function Marquee() {
   const { t } = useLang()
   const words = (t('home.marquee', { returnObjects: true }) as unknown as string[]) || []
-  const row = [...words, ...words]
+  // one half must be wider than any screen; the strip moves by exactly one half, so the loop never shows a gap
+  const half = Array.from({ length: 3 }, () => words).flat()
+  const Group = ({ hidden }: { hidden?: boolean }) => (
+    <div className="flex shrink-0 items-center" aria-hidden={hidden || undefined}>
+      {half.map((w, i) => (
+        <span key={i} className="flex shrink-0 items-center gap-10 pe-10 text-xl font-black text-navy-800 md:text-2xl">
+          {w}
+          <img src={asset('brand/mark.webp')} alt="" className="h-7 w-auto" />
+        </span>
+      ))}
+    </div>
+  )
   return (
     <div id="discover" className="relative -mt-2 overflow-hidden py-6">
-      <div className="-rotate-2 bg-gold-400 py-4 shadow-lg">
-        <div dir="ltr" className="flex w-max animate-marquee gap-10 whitespace-nowrap">
-          {[...row, ...row].map((w, i) => (
-            <span key={i} className="flex items-center gap-10 text-xl font-black text-navy-800 md:text-2xl">
-              {w}
-              <img src={asset('brand/mark.webp')} alt="" className="h-7 w-auto" />
-            </span>
-          ))}
+      <div dir="ltr" className="-mx-8 -rotate-2 bg-gold-400 py-4 shadow-lg">
+        <div className="flex w-max animate-marquee whitespace-nowrap hover:[animation-play-state:paused]">
+          <Group />
+          <Group hidden />
         </div>
       </div>
     </div>
@@ -284,6 +294,7 @@ function Events() {
   const { data: upcoming, isLoading } = usePosts({ type: 'event', when: 'upcoming', limit: 4 })
   const { data: recent } = usePosts({ type: 'event', limit: 3 })
   const [first, ...rest] = upcoming?.length ? upcoming : recent || []
+  if (!isLoading && !first) return null
   return (
     <section className="container-x py-20 md:py-28">
       <SectionHeading
@@ -311,6 +322,7 @@ function Events() {
 function News() {
   const { t } = useLang()
   const { data, isLoading } = usePosts({ type: 'news', limit: 3 })
+  if (!isLoading && !data?.length) return null
   return (
     <section className="relative bg-white py-20 md:py-28">
       <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-cream to-white" />
@@ -368,16 +380,21 @@ function Partners() {
   const { t, lang } = useLang()
   const { data } = usePartners()
   if (!data?.length) return null
-  const row = [...data, ...data, ...data]
+  // each half repeats the logos until it is wider than the screen; the strip moves by exactly one half
+  const half = Array.from({ length: Math.max(3, Math.ceil(14 / data.length)) }, () => data).flat()
   return (
     <section className="bg-white py-16">
       <div className="container-x mb-8 text-center"><span className="section-eyebrow">{t('home.partners')}</span></div>
-      <div className="relative overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
-        <div dir="ltr" className="flex w-max animate-marquee items-center gap-14">
-          {[...row, ...row].map((p, i) => (
-            <a key={i} href={p.url || undefined} target="_blank" rel="noreferrer" className="flex h-16 items-center grayscale transition hover:grayscale-0">
-              {p.logo_url ? <img src={asset(p.logo_url)} alt={loc(p.name, lang)} className="max-h-16 w-auto max-w-[160px] object-contain" /> : <span className="text-xl font-black text-navy-300">{loc(p.name, lang)}</span>}
-            </a>
+      <div dir="ltr" className="relative overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
+        <div className="flex w-max animate-marquee items-center hover:[animation-play-state:paused]">
+          {[0, 1].map((g) => (
+            <div key={g} className="flex shrink-0 items-center" aria-hidden={g === 1 || undefined}>
+              {half.map((p, i) => (
+                <a key={i} href={p.url || undefined} target="_blank" rel="noreferrer" tabIndex={g === 1 ? -1 : undefined} className="flex h-16 shrink-0 items-center pe-14 grayscale transition hover:grayscale-0">
+                  {p.logo_url ? <img src={asset(p.logo_url)} alt={loc(p.name, lang)} className="max-h-16 w-auto max-w-[160px] object-contain" /> : <span className="text-xl font-black text-navy-300">{loc(p.name, lang)}</span>}
+                </a>
+              ))}
+            </div>
           ))}
         </div>
       </div>

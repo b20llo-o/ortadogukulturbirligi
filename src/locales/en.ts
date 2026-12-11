@@ -57,7 +57,7 @@ const en: Dict = {
     committees: {"title": "Ad-hoc committees", "text": "Temporary committees formed by the Board for a specific task or occasion — welcoming new students, a graduation ceremony or a sports tournament — and dissolved once the job is done."},
     membershipEyebrow: "Membership",
     membershipTitle: "Become part of the Union",
-    membershipSubtitle: "There are two kinds of membership: affiliate membership and working membership.",
+    membershipSubtitle: "Membership is open to Harran University students from the Middle East — apply and help us build a better university experience.",
     conditionsLabel: "Requirements",
     rightsLabel: "Rights",
     applyCta: "Apply for membership",

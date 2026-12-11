@@ -6,7 +6,7 @@ import { asset, cn } from '../lib/utils'
 export function Logo({ white, className }: { white?: boolean; className?: string }) {
   const { lang } = useLang()
   const file = `${lang === 'ar' ? 'logo-ar' : 'logo-tr'}${white ? '-white' : ''}.webp`
-  return <img src={asset(`brand/${file}`)} alt="Orta Doğu Kültür Birliği" className={cn('h-auto select-none', className)} draggable={false} />
+  return <img src={asset(`brand/${file}`)} alt="Orta Doğu Kültür Birliği" className={cn('select-none', className)} draggable={false} />
 }
 
 const NAVY = '#1A3263'

@@ -57,7 +57,7 @@ const tr: Dict = {
     committees: {"title": "Geçici Komisyonlar", "text": "Yönetim kurulunun belirli bir görev ya da etkinlik için kurduğu geçici komisyonlar — yeni öğrencileri karşılama, mezuniyet töreni ya da spor turnuvası gibi — görev bitince sona erer."},
     membershipEyebrow: "Üyelik",
     membershipTitle: "Birliğin bir parçası olun",
-    membershipSubtitle: "Birlik üyeliği iki türlüdür: kayıtlı üyelik ve aktif (görevli) üyelik.",
+    membershipSubtitle: "Üyelik, Orta Doğu bölgesinden Harran Üniversitesi öğrencilerine açıktır — başvurun, daha iyi bir üniversite deneyimini birlikte kuralım.",
     conditionsLabel: "Koşullar",
     rightsLabel: "Haklar",
     applyCta: "Üyelik başvurusu yap",
