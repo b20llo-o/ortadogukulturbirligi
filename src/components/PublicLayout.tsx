@@ -310,7 +310,7 @@ function Footer() {
             </ul>
           </div>
           <div className="flex flex-col items-start">
-            <img src={`${import.meta.env.BASE_URL}brand/badge.webp`} alt="" className="w-36 animate-spin-slow opacity-95" />
+            <img src={`${import.meta.env.BASE_URL}brand/badge.webp`} alt="" className="w-36 animate-[spin_16s_linear_infinite] opacity-95" />
           </div>
         </div>
         <div className="flex flex-col items-center justify-between gap-3 border-t border-white/10 py-6 text-sm text-navy-300 sm:flex-row">

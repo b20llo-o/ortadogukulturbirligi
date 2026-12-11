@@ -34,7 +34,7 @@ export default function About() {
           </div>
           <Reveal className="relative mx-auto w-full max-w-md">
             <div className="relative aspect-square">
-              <img src={asset('brand/badge.webp')} alt="" className="absolute inset-0 size-full animate-spin-slow" />
+              <img src={asset('brand/badge.webp')} alt="" className="absolute inset-0 size-full" />
             </div>
           </Reveal>
         </div>
