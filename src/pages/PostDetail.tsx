@@ -8,7 +8,7 @@ import { useFormById, useFormStats, usePost, usePosts } from '../lib/api'
 import { supabase } from '../lib/supabase'
 import type { PostType } from '../lib/types'
 import { asset, cn, fmtDate, fmtTime, loc, readingTime } from '../lib/utils'
-import { Arrow, Gallery, PostCard, ShareBar, isUpcoming, typeChip } from '../components/content'
+import { Arrow, Gallery, PostCard, Poster, ShareBar, isUpcoming, typeChip } from '../components/content'
 import { Countdown, PageTransition, Reveal, Skeleton, routeOf } from '../components/ui'
 import { formState } from '../forms/status'
 import NotFound from './NotFound'
@@ -69,7 +69,6 @@ export default function PostDetail({ type }: { type: PostType }) {
   const heroRef = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] })
   const y = useTransform(scrollYProgress, [0, 1], ['0%', '30%'])
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.15])
 
   useEffect(() => {
     if (!post) return
@@ -95,23 +94,31 @@ export default function PostDetail({ type }: { type: PostType }) {
 
   return (
     <PageTransition>
-      <div ref={heroRef} className="relative h-[62vh] min-h-[420px] overflow-hidden bg-navy-900">
-        <motion.img style={{ y, scale }} src={asset(post.cover_url)} alt="" className="absolute inset-0 size-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/55 to-navy-950/10" />
-        <div className="container-x relative flex h-full flex-col justify-end pb-16 text-white">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-5 flex flex-wrap items-center gap-2">
-            <Link to={`/${key}`} className={cn('chip', typeChip(type))}>{t(`types.${type}`)}</Link>
-            {loc(post.category, lang) && <span className="chip bg-white/15 text-white backdrop-blur">{loc(post.category, lang)}</span>}
-            {isEvent && upcoming && <span className="chip bg-emerald-500 text-white">{t('events.upcomingOne')}</span>}
-          </motion.div>
-          <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 0.8 }} className="max-w-4xl text-3xl leading-tight font-black md:text-5xl lg:text-6xl">
-            {loc(post.title, lang)}
-          </motion.h1>
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-bold text-navy-100">
-            <span className="flex items-center gap-2"><CalendarDays className="size-4 text-gold-400" />{fmtDate(isEvent && post.starts_at ? post.starts_at : post.published_at, lang)}</span>
-            {body && <span className="flex items-center gap-2"><Clock className="size-4 text-gold-400" />{t('post.readTime', { n: readingTime(body) })}</span>}
-            <span className="flex items-center gap-2"><Eye className="size-4 text-gold-400" />{post.views}</span>
-          </motion.div>
+      <div ref={heroRef} className="relative overflow-hidden bg-navy-900">
+        <motion.img style={{ y }} src={asset(post.cover_url)} alt="" aria-hidden className="absolute inset-0 size-full scale-125 object-cover opacity-35 blur-3xl" />
+        <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/60 to-navy-950/30" />
+        <div className="absolute inset-0 bg-stripes opacity-20" />
+        <div className="container-x relative grid items-center gap-10 pt-28 pb-14 text-white md:grid-cols-[1fr_minmax(0,380px)] md:gap-14 md:pt-32 md:pb-20">
+          <div className="min-w-0">
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-5 flex flex-wrap items-center gap-2">
+              <Link to={`/${key}`} className={cn('chip', typeChip(type))}>{t(`types.${type}`)}</Link>
+              {loc(post.category, lang) && <span className="chip bg-white/15 text-white backdrop-blur">{loc(post.category, lang)}</span>}
+              {isEvent && upcoming && <span className="chip bg-emerald-500 text-white">{t('events.upcomingOne')}</span>}
+            </motion.div>
+            <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 0.8 }} className="text-3xl leading-tight font-black md:text-5xl">
+              {loc(post.title, lang)}
+            </motion.h1>
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-bold text-navy-100">
+              <span className="flex items-center gap-2"><CalendarDays className="size-4 text-gold-400" />{fmtDate(isEvent && post.starts_at ? post.starts_at : post.published_at, lang)}</span>
+              {body && <span className="flex items-center gap-2"><Clock className="size-4 text-gold-400" />{t('post.readTime', { n: readingTime(body) })}</span>}
+              <span className="flex items-center gap-2"><Eye className="size-4 text-gold-400" />{post.views}</span>
+            </motion.div>
+          </div>
+          {post.cover_url && (
+            <motion.div initial={{ opacity: 0, scale: 0.94, y: 30 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ delay: 0.15, duration: 0.8, ease: [0.22, 1, 0.36, 1] }} className="order-first mx-auto w-full max-w-[380px] md:order-none">
+              <Poster src={post.cover_url} eager className="rounded-3xl shadow-2xl ring-1 ring-white/10" />
+            </motion.div>
+          )}
         </div>
       </div>
 

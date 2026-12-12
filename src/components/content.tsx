@@ -21,6 +21,20 @@ export function typeChip(type: Post['type']) {
   return type === 'event' ? 'bg-gold-400 text-navy-900' : type === 'news' ? 'bg-navy-700 text-white' : 'bg-white text-navy-800'
 }
 
+/**
+ * A cover shown whole at Instagram-post size (4:5). Images of another shape are
+ * letterboxed over a blurred copy of themselves instead of being cropped.
+ */
+export function Poster({ src, className, imgClassName, eager }: { src: string | null | undefined; className?: string; imgClassName?: string; eager?: boolean }) {
+  const url = asset(src)
+  return (
+    <div className={cn('relative aspect-[4/5] overflow-hidden bg-navy-900', className)}>
+      <img src={url} alt="" aria-hidden loading={eager ? undefined : 'lazy'} className="absolute inset-0 size-full scale-110 object-cover opacity-60 blur-2xl" />
+      <img src={url} alt="" loading={eager ? undefined : 'lazy'} className={cn('relative size-full object-contain', imgClassName)} />
+    </div>
+  )
+}
+
 export function isUpcoming(p: Post) {
   const end = p.ends_at || p.starts_at
   return !!end && new Date(end).getTime() > Date.now()
@@ -40,9 +54,8 @@ export function PostCard({ post, i = 0, variant = 'default' }: { post: Post; i?:
       transition={{ duration: 0.7, delay: (i % 3) * 0.1, ease: [0.22, 1, 0.36, 1] }}
       className={cn('group card relative flex h-full flex-col overflow-hidden transition-shadow duration-500 hover:shadow-[0_30px_60px_-20px_rgba(13,28,61,.35)]', variant === 'wide' && 'md:flex-row')}
     >
-      <Link to={href} className={cn('relative block overflow-hidden', variant === 'wide' ? 'aspect-[16/10] md:aspect-auto md:w-1/2' : 'aspect-[16/10]')}>
-        <img src={asset(post.cover_url)} alt="" loading="lazy" className="size-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-110" />
-        <div className="absolute inset-0 bg-gradient-to-t from-navy-950/60 via-transparent to-transparent opacity-70 transition-opacity group-hover:opacity-90" />
+      <Link to={href} className={cn('relative block overflow-hidden', variant === 'wide' && 'md:w-1/2')}>
+        <Poster src={post.cover_url} imgClassName="transition-transform duration-[1.2s] ease-out group-hover:scale-105" />
         <span className={cn('chip absolute start-4 top-4 shadow-lg', typeChip(post.type))}>{t(`types.${post.type}`)}</span>
         {post.type === 'event' && post.starts_at && (
           <div className="absolute end-4 top-4 flex flex-col items-center rounded-2xl bg-white/95 px-3 py-2 text-navy-800 shadow-lg backdrop-blur">

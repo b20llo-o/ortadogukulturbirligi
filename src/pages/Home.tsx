@@ -6,7 +6,7 @@ import { useLang } from '../lib/i18n'
 import { usePartners, usePosts, useSettings } from '../lib/api'
 import { asset, cn, fmtDate, fmtTime, loc } from '../lib/utils'
 import { CountUp, Countdown, DynIcon, PageTransition, Reveal, SectionHeading, Skeleton, routeOf } from '../components/ui'
-import { Arrow, PostCard } from '../components/content'
+import { Arrow, PostCard, Poster } from '../components/content'
 import type { Post } from '../lib/types'
 import { LandmarkBg, LandmarkCaption, LandmarkSlideshow, SlideDots } from '../components/landmarks'
 
@@ -261,9 +261,13 @@ function FeaturedEvent({ post, past }: { post: Post; past?: boolean }) {
       initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
       className="group relative overflow-hidden rounded-[2rem] bg-navy-900 text-white shadow-2xl"
     >
-      <img src={asset(post.cover_url)} alt="" className="absolute inset-0 size-full object-cover opacity-60 transition-transform duration-[2s] group-hover:scale-105" />
-      <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/70 to-navy-950/10" />
-      <div className="relative flex min-h-[460px] flex-col justify-end p-7 md:p-12">
+      <img src={asset(post.cover_url)} alt="" aria-hidden className="absolute inset-0 size-full scale-110 object-cover opacity-30 blur-3xl" />
+      <div className="absolute inset-0 bg-stripes opacity-20" />
+      <div className="relative grid items-center gap-8 p-6 md:grid-cols-[minmax(0,340px)_1fr] md:gap-12 md:p-10">
+        <Link to={href} className="block overflow-hidden rounded-3xl shadow-2xl ring-1 ring-white/10">
+          <Poster src={post.cover_url} imgClassName="transition-transform duration-[2s] group-hover:scale-105" />
+        </Link>
+        <div className="flex flex-col">
         <span className={cn('chip mb-4 w-fit', past ? 'bg-white/15 text-white backdrop-blur' : 'bg-gold-400 text-navy-900')}>{t(past ? 'home.pastEvent' : 'home.nextEvent')}</span>
         <h3 className="max-w-2xl text-3xl font-black leading-tight md:text-5xl">{loc(post.title, lang)}</h3>
         <p className="mt-4 max-w-xl line-clamp-2 text-navy-100">{loc(post.excerpt, lang)}</p>
@@ -271,13 +275,14 @@ function FeaturedEvent({ post, past }: { post: Post; past?: boolean }) {
           <span className="flex items-center gap-2"><CalendarDays className="size-4 text-gold-400" />{fmtDate(post.starts_at, lang, past ? { day: 'numeric', month: 'long', year: 'numeric' } : { weekday: 'long', day: 'numeric', month: 'long' })}{!past && <> — {fmtTime(post.starts_at, lang)}</>}</span>
           {loc(post.location, lang) && <span className="flex items-center gap-2"><MapPin className="size-4 text-gold-400" />{loc(post.location, lang)}</span>}
         </div>
-        <div className={cn('mt-8 flex flex-col gap-6 md:flex-row md:items-end', past ? 'md:justify-end' : 'md:justify-between')}>
+        <div className={cn('mt-8 flex flex-col gap-6 xl:flex-row xl:items-end', !past && 'xl:justify-between')}>
           {!past && <Countdown target={post.starts_at} light labels={[t('time.days'), t('time.hours'), t('time.minutes'), t('time.seconds')]} />}
           <Link to={href} className="btn-gold group/b w-fit px-8 py-4">
             {!past && post.form_id ? t('post.registerNow') : t('common.readMore')}
             <Arrow className="size-5 transition group-hover/b:translate-x-1 rtl:group-hover/b:-translate-x-1" />
           </Link>
         </div>
+      </div>
       </div>
     </motion.div>
   )
@@ -354,14 +359,12 @@ function Activities() {
       <div className="scrollbar-thin flex snap-x snap-mandatory gap-6 overflow-x-auto px-4 pb-6 sm:px-6 lg:px-[max(2rem,calc((100vw-80rem)/2+2rem))]">
         {data.map((p, i) => (
           <motion.div key={p.id} initial={{ opacity: 0, x: 60 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08, duration: 0.7 }} className="w-[300px] shrink-0 snap-start sm:w-[360px]">
-            <Link to={`/activities/${p.slug}`} className="group relative block aspect-[4/5] overflow-hidden rounded-[2rem] shadow-xl">
-              <img src={asset(p.cover_url)} alt="" loading="lazy" className="absolute inset-0 size-full object-cover transition-transform duration-[1.2s] group-hover:scale-110" />
-              <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/30 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-6 text-white">
-                {loc(p.category, lang) && <span className="chip mb-3 bg-white/15 text-white backdrop-blur">{loc(p.category, lang)}</span>}
-                <h3 className="text-2xl font-black leading-snug">{loc(p.title, lang)}</h3>
-                <p className="mt-2 line-clamp-2 max-h-0 text-sm text-navy-100 opacity-0 transition-all duration-500 group-hover:max-h-20 group-hover:opacity-100">{loc(p.excerpt, lang)}</p>
-                <span className="mt-4 inline-flex items-center gap-2 text-sm font-black text-gold-400">{t('common.readMore')}<Arrow className="size-4" /></span>
+            <Link to={`/activities/${p.slug}`} className="group card block overflow-hidden transition-shadow duration-500 hover:shadow-[0_30px_60px_-20px_rgba(13,28,61,.35)]">
+              <Poster src={p.cover_url} imgClassName="transition-transform duration-[1.2s] group-hover:scale-105" />
+              <div className="p-6">
+                {loc(p.category, lang) && <span className="chip mb-3 bg-navy-50 text-navy-600">{loc(p.category, lang)}</span>}
+                <h3 className="text-xl font-black leading-snug text-navy-800">{loc(p.title, lang)}</h3>
+                <span className="mt-4 inline-flex items-center gap-2 text-sm font-black text-gold-700">{t('common.readMore')}<Arrow className="size-4" /></span>
               </div>
             </Link>
           </motion.div>
