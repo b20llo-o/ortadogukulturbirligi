@@ -1,12 +1,12 @@
 import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowLeft, ArrowRight, CalendarDays, ChevronLeft, ChevronRight, Clock, Copy, Home, MapPin, Share2, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, CalendarDays, ChevronLeft, ChevronRight, Clock, Copy, Home, MapPin, Play, Share2, X } from 'lucide-react'
 import { toast } from 'sonner'
 import { useLang } from '../lib/i18n'
 import { LandmarkBg, LandmarkCaption } from './landmarks'
 import type { Post } from '../lib/types'
-import { asset, cn, fmtDate, fmtTime, loc } from '../lib/utils'
+import { asset, cn, fmtDate, fmtTime, isVideo, loc } from '../lib/utils'
 import { MapStripes } from './brand'
 import { FacebookIcon } from './brandIcons'
 import { routeOf } from './ui'
@@ -185,8 +185,17 @@ export function Gallery({ images }: { images: string[] }) {
             transition={{ delay: i * 0.05 }}
             className={cn('group relative overflow-hidden rounded-2xl', i === 0 && images.length > 2 && 'col-span-2 row-span-2')}
           >
-            <img src={asset(src)} alt="" loading="lazy" className="aspect-square size-full object-cover transition duration-700 group-hover:scale-110" />
+            {isVideo(src) ? (
+              <video src={`${asset(src)}#t=0.5`} muted playsInline preload="metadata" className="aspect-square size-full object-cover transition duration-700 group-hover:scale-110" />
+            ) : (
+              <img src={asset(src)} alt="" loading="lazy" className="aspect-square size-full object-cover transition duration-700 group-hover:scale-110" />
+            )}
             <span className="absolute inset-0 bg-navy-900/0 transition group-hover:bg-navy-900/25" />
+            {isVideo(src) && (
+              <span className="absolute inset-0 grid place-items-center">
+                <span className="grid size-14 place-items-center rounded-full bg-white/90 text-navy-800 shadow-xl transition group-hover:scale-110"><Play className="size-6 translate-x-0.5 fill-current" /></span>
+              </span>
+            )}
           </motion.button>
         ))}
       </div>
@@ -196,7 +205,11 @@ export function Gallery({ images }: { images: string[] }) {
             <button className="absolute end-5 top-5 rounded-full bg-white/10 p-3 text-white hover:bg-white/20" aria-label="close"><X /></button>
             <button className="absolute left-4 rounded-full bg-white/10 p-3 text-white hover:bg-white/20" onClick={(e) => { e.stopPropagation(); go(isRtl ? 1 : -1) }} aria-label="prev"><ChevronLeft /></button>
             <AnimatePresence mode="wait">
-              <motion.img key={idx} src={asset(images[idx])} alt="" className="max-h-[85vh] max-w-full rounded-2xl shadow-2xl" initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }} onClick={(e) => e.stopPropagation()} />
+              {isVideo(images[idx]) ? (
+                <motion.video key={idx} src={asset(images[idx])} controls autoPlay playsInline className="max-h-[85vh] max-w-full rounded-2xl bg-black shadow-2xl" initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }} onClick={(e) => e.stopPropagation()} />
+              ) : (
+                <motion.img key={idx} src={asset(images[idx])} alt="" className="max-h-[85vh] max-w-full rounded-2xl shadow-2xl" initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }} onClick={(e) => e.stopPropagation()} />
+              )}
             </AnimatePresence>
             <button className="absolute right-4 rounded-full bg-white/10 p-3 text-white hover:bg-white/20" onClick={(e) => { e.stopPropagation(); go(isRtl ? -1 : 1) }} aria-label="next"><ChevronRight /></button>
           </motion.div>

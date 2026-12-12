@@ -253,7 +253,7 @@ function Stats() {
   )
 }
 
-function FeaturedEvent({ post }: { post: Post }) {
+function FeaturedEvent({ post, past }: { post: Post; past?: boolean }) {
   const { t, lang } = useLang()
   const href = `/${routeOf(post.type)}/${post.slug}`
   return (
@@ -264,17 +264,17 @@ function FeaturedEvent({ post }: { post: Post }) {
       <img src={asset(post.cover_url)} alt="" className="absolute inset-0 size-full object-cover opacity-60 transition-transform duration-[2s] group-hover:scale-105" />
       <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/70 to-navy-950/10" />
       <div className="relative flex min-h-[460px] flex-col justify-end p-7 md:p-12">
-        <span className="chip mb-4 w-fit bg-gold-400 text-navy-900">{t('home.nextEvent')}</span>
+        <span className={cn('chip mb-4 w-fit', past ? 'bg-white/15 text-white backdrop-blur' : 'bg-gold-400 text-navy-900')}>{t(past ? 'home.pastEvent' : 'home.nextEvent')}</span>
         <h3 className="max-w-2xl text-3xl font-black leading-tight md:text-5xl">{loc(post.title, lang)}</h3>
         <p className="mt-4 max-w-xl line-clamp-2 text-navy-100">{loc(post.excerpt, lang)}</p>
         <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-bold text-navy-100">
-          <span className="flex items-center gap-2"><CalendarDays className="size-4 text-gold-400" />{fmtDate(post.starts_at, lang, { weekday: 'long', day: 'numeric', month: 'long' })} — {fmtTime(post.starts_at, lang)}</span>
+          <span className="flex items-center gap-2"><CalendarDays className="size-4 text-gold-400" />{fmtDate(post.starts_at, lang, past ? { day: 'numeric', month: 'long', year: 'numeric' } : { weekday: 'long', day: 'numeric', month: 'long' })}{!past && <> — {fmtTime(post.starts_at, lang)}</>}</span>
           {loc(post.location, lang) && <span className="flex items-center gap-2"><MapPin className="size-4 text-gold-400" />{loc(post.location, lang)}</span>}
         </div>
-        <div className="mt-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <Countdown target={post.starts_at} light labels={[t('time.days'), t('time.hours'), t('time.minutes'), t('time.seconds')]} />
+        <div className={cn('mt-8 flex flex-col gap-6 md:flex-row md:items-end', past ? 'md:justify-end' : 'md:justify-between')}>
+          {!past && <Countdown target={post.starts_at} light labels={[t('time.days'), t('time.hours'), t('time.minutes'), t('time.seconds')]} />}
           <Link to={href} className="btn-gold group/b w-fit px-8 py-4">
-            {post.form_id ? t('post.registerNow') : t('common.readMore')}
+            {!past && post.form_id ? t('post.registerNow') : t('common.readMore')}
             <Arrow className="size-5 transition group-hover/b:translate-x-1 rtl:group-hover/b:-translate-x-1" />
           </Link>
         </div>
@@ -287,21 +287,22 @@ function Events() {
   const { t } = useLang()
   const { data: upcoming, isLoading } = usePosts({ type: 'event', when: 'upcoming', limit: 4 })
   const { data: recent } = usePosts({ type: 'event', limit: 3 })
-  const [first, ...rest] = upcoming?.length ? upcoming : recent || []
+  const past = !upcoming?.length
+  const [first, ...rest] = past ? recent || [] : upcoming
   if (!isLoading && !first) return null
   return (
     <section className="container-x py-20 md:py-28">
       <SectionHeading
         eyebrow={t('home.eventsEyebrow')}
-        title={t('home.eventsTitle')}
-        subtitle={t('home.eventsSubtitle')}
+        title={t(past && !isLoading ? 'home.pastEventsTitle' : 'home.eventsTitle')}
+        subtitle={t(past && !isLoading ? 'home.pastEventsSubtitle' : 'home.eventsSubtitle')}
         action={<Link to="/events" className="btn-ghost text-navy-700">{t('common.viewAll')}<Arrow className="size-4" /></Link>}
       />
       {isLoading ? (
         <Skeleton className="h-[460px]" />
       ) : first ? (
         <div className="space-y-8">
-          <FeaturedEvent post={first} />
+          <FeaturedEvent post={first} past={past} />
           {rest.length > 0 && (
             <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
               {rest.slice(0, 3).map((p, i) => <PostCard key={p.id} post={p} i={i} />)}

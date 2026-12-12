@@ -1,10 +1,10 @@
 import { createContext, lazy, Suspense, useCallback, useContext, useRef, useState, type ReactNode } from 'react'
 import { motion } from 'framer-motion'
-import { AlertTriangle, ImagePlus, Link2, Plus, Trash2, UploadCloud, X } from 'lucide-react'
+import { AlertTriangle, ImagePlus, Link2, Play, Plus, Trash2, UploadCloud, X } from 'lucide-react'
 import { toast } from 'sonner'
 import { useLang } from '../lib/i18n'
 import { LANGS, type L10n, type Lang } from '../lib/types'
-import { asset, cn } from '../lib/utils'
+import { asset, cn, isVideo } from '../lib/utils'
 import { uploadMedia } from '../lib/storage'
 import { Modal, Skeleton, Spinner } from '../components/ui'
 
@@ -173,14 +173,21 @@ export function GalleryInput({ value, onChange }: { value: string[]; onChange: (
     <div className="grid grid-cols-3 gap-3 sm:grid-cols-4">
       {value.map((src, i) => (
         <motion.div layout key={src + i} className="group relative aspect-square overflow-hidden rounded-xl">
-          <img src={asset(src)} alt="" className="size-full object-cover" />
+          {isVideo(src) ? (
+            <>
+              <video src={`${asset(src)}#t=0.5`} muted playsInline preload="metadata" className="size-full object-cover" />
+              <span className="pointer-events-none absolute inset-0 grid place-items-center"><span className="grid size-9 place-items-center rounded-full bg-white/90 text-navy-800"><Play className="size-4 fill-current" /></span></span>
+            </>
+          ) : (
+            <img src={asset(src)} alt="" className="size-full object-cover" />
+          )}
           <button type="button" onClick={() => onChange(value.filter((_, j) => j !== i))} className="absolute end-1.5 top-1.5 rounded-full bg-rose-500 p-1.5 text-white opacity-0 transition group-hover:opacity-100"><X className="size-3.5" /></button>
         </motion.div>
       ))}
       <button type="button" onClick={() => ref.current?.click()} className="grid aspect-square place-items-center rounded-xl border-2 border-dashed border-navy-100 text-navy-400 hover:border-gold-400 hover:text-gold-600">
         {busy ? <Spinner className="size-6" /> : <div className="flex flex-col items-center gap-1"><Plus className="size-6" /><span className="text-xs font-bold">{t('admin.addImages')}</span></div>}
       </button>
-      <input ref={ref} type="file" accept="image/*" multiple className="hidden" onChange={(e) => { upload(e.target.files); e.target.value = '' }} />
+      <input ref={ref} type="file" accept="image/*,video/mp4,video/webm,video/quicktime" multiple className="hidden" onChange={(e) => { upload(e.target.files); e.target.value = '' }} />
     </div>
   )
 }

@@ -18,7 +18,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
     phone: '',
     address: { ar: 'جامعة حرّان، شانلي أورفا، تركيا', tr: 'Harran Üniversitesi, Şanlıurfa, Türkiye', en: 'Harran University, Şanlıurfa, Türkiye' },
     map_url: '',
-    socials: { instagram: '', x: '', facebook: '', youtube: '', linkedin: '', telegram: '', whatsapp: '' },
+    socials: { instagram: 'https://www.instagram.com/o.d.k.b.hru/', x: '', facebook: '', youtube: '', linkedin: '', telegram: '', whatsapp: '' },
   },
   hero: {
     eyebrow: { ar: 'كيان طلابي تطوعي في جامعة حرّان', tr: 'Harran Üniversitesi’nde gönüllü bir öğrenci topluluğu', en: 'A volunteer student body at Harran University' },

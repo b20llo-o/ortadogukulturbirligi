@@ -17,6 +17,9 @@ export function asset(path?: string | null): string {
   return `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`
 }
 
+/** Gallery items can be videos as well as images. */
+export const isVideo = (src?: string | null) => !!src && /\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(src)
+
 const LOCALE: Record<string, string> = { ar: 'ar-EG', tr: 'tr-TR', en: 'en-GB' }
 export const localeOf = (lang: string) => LOCALE[lang] || 'ar-EG'
 

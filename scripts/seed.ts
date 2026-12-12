@@ -63,6 +63,32 @@ const MEMBERSHIP_FIELDS: FormField[] = [
   }),
 ]
 
+// "Khair Jalees" reading club (ongoing)
+const KHAIR_JALEES_FIELDS: FormField[] = [
+  Fd('full_name', 'text', { label: L('الاسم الكامل', 'Ad Soyad', 'Full name'), required: true, width: 'half' }),
+  Fd('email', 'email', { required: true, width: 'half', isEmailKey: true, placeholder: L('example@mail.com', 'ornek@mail.com', 'example@mail.com') }),
+  Fd('phone', 'phone', { label: L('رقم الهاتف (واتساب)', 'Telefon (WhatsApp)', 'Phone (WhatsApp)'), required: true, width: 'half', help: L('لإضافتك إلى مجموعة النادي', 'Kulüp grubuna eklenmeniz için', 'So we can add you to the club group') }),
+  Fd('gender', 'radio', { label: L('الجنس', 'Cinsiyet', 'Gender'), required: true, width: 'half', options: [O('m', 'ذكر', 'Erkek', 'Male'), O('f', 'أنثى', 'Kadın', 'Female')] }),
+  Fd('faculty', 'text', { label: L('الكلية / القسم', 'Fakülte / Bölüm', 'Faculty / Department'), required: true, width: 'half' }),
+  Fd('reading_lang', 'checkbox', {
+    label: L('لغة القراءة المفضّلة', 'Tercih ettiğiniz okuma dili', 'Preferred reading language'), width: 'half',
+    options: [O('ar', 'العربية', 'Arapça', 'Arabic'), O('tr', 'التركية', 'Türkçe', 'Turkish'), O('en', 'الإنجليزية', 'İngilizce', 'English')],
+  }),
+  Fd('genres', 'textarea', {
+    label: L('ما الذي تحب قراءته؟', 'Ne okumayı seversiniz?', 'What do you like to read?'),
+    placeholder: L('رواية، تاريخ، فكر، تنمية ذاتية… أو آخر كتاب قرأته', 'Roman, tarih, düşünce, kişisel gelişim… ya da son okuduğunuz kitap', 'Novels, history, ideas, self-development… or the last book you read'),
+    maxLength: 500,
+  }),
+  Fd('commit', 'consent', {
+    label: L('الالتزام بالحضور', 'Katılım taahhüdü', 'Attendance commitment'), required: true,
+    content: L(
+      'أتعهّد بحضور الجلسات الأسبوعية وقراءة الجزء المقرّر قبل كل جلسة، فالمقاعد محدودة.',
+      'Koltuklar sınırlı olduğu için haftalık oturumlara katılmayı ve her oturumdan önce belirlenen bölümü okumayı taahhüt ederim.',
+      'Seats are limited, so I commit to attending the weekly sessions and reading the assigned part before each one.',
+    ),
+  }),
+]
+
 const out: string[] = ['-- Starting content (safe to edit or delete from the admin panel)', 'begin;']
 
 // settings (the site also falls back to these defaults in code)
@@ -82,6 +108,15 @@ const forms: Form[] = [
       'عضوية المنتسب متاحة لطلاب جامعة حرّان المنتمين لمنطقة الشرق الأوسط والراغبين في تطوير الاتحاد والارتقاء به.',
       'Kayıtlı üyelik, Orta Doğu bölgesinden olan ve birliği geliştirmek isteyen Harran Üniversitesi öğrencilerine açıktır.',
       'Affiliate membership is open to Harran University students from the Middle East who want to help the Union grow.',
+    ),
+  },
+  {
+    slug: 'khair-jalees', fields: KHAIR_JALEES_FIELDS, base: { one_per_email: true, ref_prefix: 'KJ' },
+    title: L('التسجيل في نادي القراءة «خير جليس»', '«Hayr-ı Celîs» okuma kulübüne kayıt', 'Join the “Khair Jalees” reading club'),
+    description: L(
+      'حلقات قراءة وجلسات أسبوعية بالتعاون مع «غرناطة». المقاعد محدودة… سجّل الآن، كتابك ينتظرك!',
+      'Granada iş birliğiyle haftalık okuma halkaları ve oturumlar. Kontenjan sınırlı… Hemen kaydol, kitabın seni bekliyor!',
+      'Weekly reading circles and sessions in cooperation with Granada. Seats are limited — sign up now, your book is waiting!',
     ),
   },
 ]
